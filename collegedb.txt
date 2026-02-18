@@ -1,0 +1,676 @@
+test> show dbs
+admin   40.00 KiB
+config  12.00 KiB
+local   40.00 KiB
+test> use collegedb
+switched to db collegedb
+collegedb>  db.createCollection("teacherInfo")
+{ ok: 1 }
+collegedb> show collections
+teacherInfo
+collegedb> db.createCollection('studentinfo')
+{ ok: 1 }
+collegedb> show collections
+studentinfo
+teacherInfo
+collegedb> db.createCollection('courseInfo')
+{ ok: 1 }
+collegedb> show collections
+courseInfo
+studentinfo
+teacherInfo
+collegedb> db.studentinfo.insertOne({name:"Megha",age:20,cgpa:8.4})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6994320a3cc2c6510d4d7942')
+}
+collegedb> db.studentinfo.insertMany([{name:"Prachi",age:20,cgpa:8.5},{name:"gouri",age:20,cgpa:8.9}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('699433c53cc2c6510d4d7943'),
+    '1': ObjectId('699433c53cc2c6510d4d7944')
+  }
+}
+collegedb> db.studentinfo.insertMany([{name:"Prachi",age:20,cgpa:8.5},{name:"gouri",age:20,cgpa:8.9},{name:"bhumi",age:20,cgpa:9.2}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('699434083cc2c6510d4d7945'),
+    '1': ObjectId('699434083cc2c6510d4d7946'),
+    '2': ObjectId('699434083cc2c6510d4d7947')
+  }
+}
+collegedb> show collection
+MongoshInvalidInputError: [COMMON-10001] 'collection' is not a valid argument for "show".
+collegedb> show collections
+courseInfo
+studentinfo
+teacherInfo
+collegedb> db.teacherInfo.insertOne({name:"gautam",age:45,subject:"head coach",exp:"10})
+Uncaught:
+SyntaxError: Unterminated string constant. (1:72)
+
+> 1 | db.teacherInfo.insertOne({name:"gautam",age:45,subject:"head coach",exp:"10})
+    |                                                                         ^
+  2 |
+
+collegedb> db.teacherInfo.insertOne({name:"gautam",age:45,subject:"head coach",exp:10})
+{
+  acknowledged: true,
+  insertedId: ObjectId('699438203cc2c6510d4d7948')
+}
+collegedb> db.teacherInfo.insertMany({name:"sachin",age:50,subject:"batting coach",exp:18},{name:"ravi sh",age:52,subject:"assistant coach"},{name:"anil k",age:49,subject:["phejo coach","bowling coach"],exp:20}])
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:199)
+
+> 1 | db.teacherInfo.insertMany({name:"sachin",age:50,subject:"batting coach",exp:18},{name:"ravi sh",age:52,subject:"assistant coach"},{name:"anil k",age:49,subject:["phejo coach","bowling coach"],exp:20}])
+    |                                                                                                                                                                                                        ^
+  2 |
+
+collegedb> db.teacherInfo.insertMany([{name:"sachin",age:50,subject:"batting coach",exp:18},{name:"ravi sh",age:52,subject:"assistant coach"},{name:"anil k",age:49,subject:["phejo coach","bowling coach"],exp:20}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('699439a73cc2c6510d4d7949'),
+    '1': ObjectId('699439a73cc2c6510d4d794a'),
+    '2': ObjectId('699439a73cc2c6510d4d794b')
+  }
+}
+collegedb> db.studentinfo.find()
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7944'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7945'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7946'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7947'),
+    name: 'bhumi',
+    age: 20,
+    cgpa: 9.2
+  }
+]
+collegedb> db.studentinfo.find().limit(1)
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  }
+]
+collegedb> db.studentinfo.find().limit(2)
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  }
+]
+collegedb> db.studentinfo.find().limit(3)
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7944'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  }
+]
+collegedb> db.studentinfo.find().sort({age:1})
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7944'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7945'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7946'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7947'),
+    name: 'bhumi',
+    age: 20,
+    cgpa: 9.2
+  }
+]
+collegedb> db.studentinfo.find().sort({age:-1})
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7944'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7945'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7946'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7947'),
+    name: 'bhumi',
+    age: 20,
+    cgpa: 9.2
+  }
+]
+collegedb> db.studentinfo.find().sort({age:1}).limit(1)
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  }
+]
+collegedb> db.studentinfo.find().sort({age:-1}).limit(1)
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  }
+]
+collegedb> db.studentinfo.find({age:20},{name:true})
+[
+  { _id: ObjectId('6994320a3cc2c6510d4d7942'), name: 'Megha' },
+  { _id: ObjectId('699433c53cc2c6510d4d7943'), name: 'Prachi' },
+  { _id: ObjectId('699433c53cc2c6510d4d7944'), name: 'gouri' },
+  { _id: ObjectId('699434083cc2c6510d4d7945'), name: 'Prachi' },
+  { _id: ObjectId('699434083cc2c6510d4d7946'), name: 'gouri' },
+  { _id: ObjectId('699434083cc2c6510d4d7947'), name: 'bhumi' }
+]
+collegedb> db.studentinfo.find({age},{name:true,_id:false}
+... db.studentinfo.find({age},{name:true,_id:false}
+Uncaught:
+SyntaxError: Unexpected token, expected "," (2:0)
+
+  1 | db.studentinfo.find({age},{name:true,_id:false}
+> 2 | db.studentinfo.find({age},{name:true,_id:false}
+    | ^
+  3 |
+
+collegedb> db.studentInfo.find({age:20},{name::true})
+Uncaught:
+SyntaxError: Unexpected token (1:35)
+
+> 1 | db.studentInfo.find({age:20},{name::true})
+    |                                    ^
+  2 |
+
+collegedb> db.studentInfo.find({age:20},{name:true})
+
+collegedb> db.studentinfo.find({age:20},{name:true})
+[
+  { _id: ObjectId('6994320a3cc2c6510d4d7942'), name: 'Megha' },
+  { _id: ObjectId('699433c53cc2c6510d4d7943'), name: 'Prachi' },
+  { _id: ObjectId('699433c53cc2c6510d4d7944'), name: 'gouri' },
+  { _id: ObjectId('699434083cc2c6510d4d7945'), name: 'Prachi' },
+  { _id: ObjectId('699434083cc2c6510d4d7946'), name: 'gouri' },
+  { _id: ObjectId('699434083cc2c6510d4d7947'), name: 'bhumi' }
+]
+collegedb>
+
+collegedb> db.teacherInfo
+collegedb.teacherInfo
+collegedb> db.teacherInfo.updateOne({name:"anil k"},{$set:{exp=22}})
+...
+... db.teacherInfo.updateOne({name:"anil k"},{$set:{exp:22}})
+Uncaught:
+SyntaxError: Invalid shorthand property initializer. (1:51)
+
+> 1 | db.teacherInfo.updateOne({name:"anil k"},{$set:{exp=22}})
+    |                                                    ^
+  2 |
+  3 | db.teacherInfo.updateOne({name:"anil k"},{$set:{exp:22}})
+  4 |
+
+collegedb> db.teacherInfo.updateOne({name:"anil k"},{$set:{exp:22}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb> db.teacherInfo.updateOne({},{$set:{exp:22}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb> db.teacherInfo.find()
+[
+  {
+    _id: ObjectId('699438203cc2c6510d4d7948'),
+    name: 'gautam',
+    age: 45,
+    subject: 'head coach',
+    exp: 22
+  },
+  {
+    _id: ObjectId('699439a73cc2c6510d4d7949'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 18
+  },
+  {
+    _id: ObjectId('699439a73cc2c6510d4d794a'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach'
+  },
+  {
+    _id: ObjectId('699439a73cc2c6510d4d794b'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 22
+  }
+]
+collegedb> db.teacherInfo.updateMany({},{$set:{exp:28}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+collegedb> db.teacherInfo.find()
+[
+  {
+    _id: ObjectId('699438203cc2c6510d4d7948'),
+    name: 'gautam',
+    age: 45,
+    subject: 'head coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('699439a73cc2c6510d4d7949'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('699439a73cc2c6510d4d794a'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('699439a73cc2c6510d4d794b'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 28
+  }
+]
+collegedb>test> use collegedb
+switched to db collegedb
+collegedb> show collections
+courseInfo
+studentinfo
+teacherInfo
+collegedb> db.studentInfo.find({name:"dhoni"})
+
+collegedb> db.studentInfo.find({name:"dhoni",age:19})
+
+collegedb> db.studentInfo.find()
+
+collegedb> db.studentinfo.find()
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7944'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7945'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7946'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7947'),
+    name: 'bhumi',
+    age: 20,
+    cgpa: 9.2
+  }
+]
+collegedb> db.studentinfo.find({name:"dhoni",age:19})
+
+collegedb> db.studentinfo.find({name:{$eq:"dhoni"}})
+
+collegedb> db.studentinfo.find({name:{$eq:"megha"}})
+
+collegedb> db.studentinfo.find({name:{$eq:"Megha"}})
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  }
+]
+collegedb> db.studentinfo.find({age:{$gt:15}})
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7944'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7945'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7946'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7947'),
+    name: 'bhumi',
+    age: 20,
+    cgpa: 9.2
+  }
+]
+collegedb> db.studentinfo.find({age:{$gt:15,$lte:20}},{name:true,age:true}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:63)
+
+> 1 | db.studentinfo.find({age:{$gt:15,$lte:20}},{name:true,age:true}})
+    |                                                                ^
+  2 |
+
+collegedb> db.studentinfo.find({age:{$gt:15,$lte:20}},{name:true,age:true})
+[
+  { _id: ObjectId('6994320a3cc2c6510d4d7942'), name: 'Megha', age: 20 },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20
+  },
+  { _id: ObjectId('699433c53cc2c6510d4d7944'), name: 'gouri', age: 20 },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7945'),
+    name: 'Prachi',
+    age: 20
+  },
+  { _id: ObjectId('699434083cc2c6510d4d7946'), name: 'gouri', age: 20 },
+  { _id: ObjectId('699434083cc2c6510d4d7947'), name: 'bhumi', age: 20 }
+]
+collegedb> db.studentinfo.find({age:{$in:[19,20,24,28]}})
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7943'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699433c53cc2c6510d4d7944'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7945'),
+    name: 'Prachi',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7946'),
+    name: 'gouri',
+    age: 20,
+    cgpa: 8.9
+  },
+  {
+    _id: ObjectId('699434083cc2c6510d4d7947'),
+    name: 'bhumi',
+    age: 20,
+    cgpa: 9.2
+  }
+]
+collegedb>
+
+collegedb> db.studentinfo.find({$and:{[name:"Megha"},{age:{$gte:20}}]})
+Uncaught:
+SyntaxError: Unexpected token, expected "]" (1:32)
+
+> 1 | db.studentinfo.find({$and:{[name:"Megha"},{age:{$gte:20}}]})
+    |                                 ^
+  2 |
+
+collegedb> db.studentinfo.find({$and:{[name:"Megha"},{age:{$gte:20}}}]})
+Uncaught:
+SyntaxError: Unexpected token, expected "]" (1:32)
+
+> 1 | db.studentinfo.find({$and:{[name:"Megha"},{age:{$gte:20}}}]})
+    |                                 ^
+  2 |
+
+collegedb> db.studentinfo.find({$and:[{name:"Megha"},{age:{$gte:20}}]})
+[
+  {
+    _id: ObjectId('6994320a3cc2c6510d4d7942'),
+    name: 'Megha',
+    age: 20,
+    cgpa: 8.4
+  }
+]
+collegedb> show collections
+courseInfo
+studentinfo
+teacherInfo
+collegedb> db.teacherInfo.find({name:"Megha"}).explain('executionStatus')
+MongoServerError[BadValue]: Enumeration value 'executionStatus' for field 'explain.verbosity' is not a valid value.
+collegedb> db.teacherInfo.find({name:"Megha"}).explain('executionStats')
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'collegedb.teacherInfo',
+    parsedQuery: { name: { '$eq': 'Megha' } },
+    indexFilterSet: false,
+    planCacheShapeHash: '544F3E5C',
+    planCacheKey: 'B9363AF4',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: { name: { '$eq': 'Megha' } },
+      direction: 'forward'
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 0,
+    executionTimeMillis: 67,
+    totalKeysExamined: 0,
+    totalDocsExamined: 4,
+    executionStages: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: { name: { '$eq': 'Megha' } },
+      nReturned: 0,
+      executionTimeMillisEstimate: 50,
+      works: 5,
+      advanced: 0,
+      needTime: 4,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      direction: 'forward',
+      docsExamined: 4
+    }
+  },
+  queryShapeHash: 'D21EBB8684A51FBCA15194035678AFC1FBB24476702CBB379076800465CD7358',
+  command: {
+    find: 'teacherInfo',
+    filter: { name: 'Megha' },
+    '$db': 'collegedb'
+  },
+  serverInfo: {
+    host: 'DESKTOP-63800K2',
+    port: 27017,
+    version: '8.0.4',
+    gitVersion: 'bc35ab4305d9920d9d0491c1c9ef9b72383d31f9'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+collegedb> db.studentinfo.createIndex({name:1})
+name_1
+collegedb> db.teacherInfo.getIndexes()
+[ { v: 2, key: { _id: 1 }, name: '_id_' } ]
+collegedb>
